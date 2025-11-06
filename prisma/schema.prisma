@@ -1,0 +1,223 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// NUEVO: Modelo Account (Cuentas de Usuario)
+// ==========================================
+model Account {
+  id                    String    @id @default(cuid())
+  email                 String    @unique
+  password              String
+  nombre                String?
+  apellido              String?
+  telefono              String?
+  domicilio             String?
+  dniCuit               String?
+  razonSocial           String?
+  condicionIva          String?
+
+  // Control de cuenta
+  isEmailVerified       Boolean   @default(false)
+  isBlocked             Boolean   @default(false)
+  isAdmin               Boolean   @default(false)
+
+  // Tokens de seguridad
+  verificationToken     String?
+  resetToken            String?
+  resetTokenExpiry      DateTime?
+
+  // Timestamps
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  // Relaciones
+  stores                Store[]
+
+  @@index([email])
+  @@index([dniCuit])
+  @@map("accounts")
+}
+
+// ==========================================
+// NUEVO: Modelo Store (Tiendas)
+// ==========================================
+model Store {
+  id                    String       @id @default(cuid())
+  accountId             String
+
+  // Información de tienda
+  storeName             String       @unique
+  storeTitle            String
+  storeDescription      String?
+  storeCategory         String?      @default("general")
+  headerImage           String?
+
+  // Plan y estado
+  planType              String       @default("free")
+  planStartDate         DateTime?
+  planEndDate           DateTime?
+  daysRemaining         Int          @default(7)
+  isEditingEnabled      Boolean      @default(false)
+  editingEnabledAt      DateTime?
+  editingExpiresAt      DateTime?
+
+  // Redes sociales
+  instagramUrl          String?
+  facebookUrl           String?
+  whatsappNumber        String?
+  websiteUrl            String?
+
+  // Control
+  upgradeRequestPending Boolean      @default(false)
+  isPrimary             Boolean      @default(false)
+
+  // Timestamps
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  // Relaciones
+  account               Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  cards                 Card[]
+  storeConfig           StoreConfig?
+
+  @@index([accountId])
+  @@index([storeName])
+  @@index([storeCategory])
+  @@index([planType])
+  @@map("stores")
+}
+
+// ==========================================
+// LEGACY: Modelo User (Mantener temporalmente para migración)
+// ==========================================
+model User {
+  id                    String       @id @default(cuid())
+  email                 String       @unique
+  password              String
+  storeName             String       @unique
+  storeTitle            String
+  storeDescription      String?
+  headerImage           String?
+  isEmailVerified       Boolean      @default(false)
+  isEditingEnabled      Boolean      @default(false)
+  editingEnabledAt      DateTime?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+  instagramUrl          String?
+  facebookUrl           String?
+  whatsappNumber        String?
+  websiteUrl            String?
+  editingExpiresAt      DateTime?
+  resetToken            String?
+  resetTokenExpiry      DateTime?
+  verificationToken     String?
+  apellido              String?
+  condicionIva          String?
+  daysRemaining         Int          @default(7)
+  dniCuit               String?
+  domicilio             String?
+  isBlocked             Boolean      @default(false)
+  nombre                String?
+  planEndDate           DateTime?
+  planStartDate         DateTime?
+  planType              String       @default("free")
+  razonSocial           String?
+  telefono              String?
+  isAdmin               Boolean      @default(false)
+  upgradeRequestPending Boolean      @default(false)
+  storeCategory         String?      @default("general")
+
+  @@index([email])
+  @@index([storeName])
+  @@index([dniCuit])
+  @@index([planType])
+  @@index([isBlocked])
+  @@index([storeCategory])
+  @@map("users")
+}
+
+model Card {
+  id            String   @id @default(cuid())
+
+  // NUEVO: Relación con Store
+  storeId       String?
+  store         Store?   @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  // LEGACY: Mantener para migración (será null después)
+  userId        String?
+
+  title         String
+  description   String?
+  image1        String?
+  image2        String?
+  image3        String?
+  order         Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  imagePublicId String?
+  imageUrl      String?
+  price         String?
+
+  @@index([storeId])
+  @@index([userId])
+  @@index([isActive])
+  @@map("cards")
+}
+
+model StoreConfig {
+  id              String   @id @default(cuid())
+
+  // NUEVO: Relación con Store
+  storeId         String?  @unique
+  store           Store?   @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  // LEGACY: Mantener para migración (será null después)
+  userId          String?  @unique
+
+  headerTitle     String   @default("")
+  headerSubtitle  String   @default("")
+  footerText      String   @default("")
+  primaryColor    String   @default("#6366f1")
+  backgroundColor String   @default("#1a1a1a")
+  textColor       String   @default("#ffffff")
+  whatsappNumber  String   @default("")
+  whatsappMessage String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("store_configs")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  role      String   @default("admin")
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model RenewRequest {
+  id            String   @id @default(cuid())
+  userEmail     String
+  storeName     String
+  message       String
+  hasAttachment Boolean  @default(false)
+  attachmentUrl String?
+  status        String   @default("pending")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userEmail])
+  @@index([status])
+  @@map("renew_requests")
+}

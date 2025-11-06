@@ -1,0 +1,176 @@
+.planSelectorContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #94a3b8;
+  margin-bottom: 3rem;
+}
+
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.planCard {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.planCard:hover {
+  transform: translateY(-5px);
+  border-color: #4f46e5;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+}
+
+.planCard.selected {
+  border-color: #4f46e5;
+  background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
+  box-shadow: 0 10px 40px rgba(79, 70, 229, 0.4);
+}
+
+.planCard.hovered {
+  border-color: #6366f1;
+}
+
+.recommendedBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.planHeader {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.planIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.planName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.planDuration {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.planPrice {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid #334155;
+  border-bottom: 1px solid #334155;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.featuresList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.checkIcon {
+  color: #4f46e5;
+  font-weight: 700;
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.selectButton {
+  text-align: center;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #334155;
+  transition: all 0.3s ease;
+}
+
+.planCard:hover .selectButton {
+  background: #4f46e5;
+}
+
+.planCard.selected .selectButton {
+  background: #4f46e5;
+}
+
+.selectedText,
+.selectText {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.selectText {
+  color: #cbd5e1;
+}
+
+.planCard:hover .selectText {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .plansGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .planCard {
+    padding: 1.5rem;
+  }
+}
